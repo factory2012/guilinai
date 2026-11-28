@@ -19,8 +19,6 @@ public class ChatClientConfig {
 
     @Bean
     public ChatClient chatClient(ChatModel chatModel, VectorStore vectorStore) {
-        return ChatClient.builder(chatModel)
-                .defaultAdvisors(QuestionAnswerAdvisor.builder(vectorStore).build())
-                .build();
+        return ChatClient.builder(chatModel).build();
     }
 }
