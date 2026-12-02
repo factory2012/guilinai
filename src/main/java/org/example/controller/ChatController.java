@@ -12,14 +12,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class ChatController {
 
     private final ChatClient chatClient;
-
+    private final VectorStore vectorStore;
 
     private final ProjectInfoTools projectInfoTools;
 
     // 构造器注入 ChatClient.Builder，Spring AI 会自动配置好 DeepSeek 的连接
     public ChatController(ChatClient.Builder chatClientBuilder,
-                          @Qualifier("chatClient") ChatClient ragClient, ProjectInfoTools projectInfoTools) {
+                          @Qualifier("chatClient") ChatClient ragClient, VectorStore vectorStore, ProjectInfoTools projectInfoTools) {
         this.chatClient = chatClientBuilder.build();
+        this.vectorStore = vectorStore;
         // 真正配置了 RAG 的是 ChatClientConfig 里定义的那个 Bean
         this.projectInfoTools = projectInfoTools;
     }
@@ -33,7 +34,7 @@ public class ChatController {
     }
 
     @GetMapping("/ai/rag")
-    public String rag(@RequestParam String question, VectorStore vectorStore) {
+    public String rag(@RequestParam String question) {
         return chatClient.prompt()
                 // 表示这个接口才是 RAG + 工具的组合接口。如果所有接口基于RAG+工具，则可以直接在 ChatClient.Builder 中配置
                 .advisors(QuestionAnswerAdvisor.builder(vectorStore).build())

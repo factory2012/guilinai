@@ -63,6 +63,21 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-advisors-vector-store</artifactId>
         </dependency>
+        <!-- 加入 PGVector 向量库 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
+        </dependency>
+        <!--
+          Tika 文档读取器依赖。
+          作用：提供 TikaDocumentReader，基于 Apache Tika 从多种格式（PDF/DOCX/PPTX/HTML 等）
+                中提取文本，并转换为 Spring AI 的 Document 列表。
+          注意：该依赖不在 Spring AI 核心 starter 中，需单独引入。
+        -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-tika-document-reader</artifactId>
+        </dependency>
 
         <!-- Spring AI OpenAI 启动器：自动配置 OpenAiChatModel，兼容 OpenAI API 规范的模型服务；版本由上方 BOM 管理 -->
         <dependency>
