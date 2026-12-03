@@ -148,10 +148,18 @@ public class RagConfig {
                         fingerprintInput.getBytes(StandardCharsets.UTF_8)
                 ).toString();
 
+                // 获取当前文件已处理的块数，作为 chunkIndex
+                Map<String, Object> newMetadata = new HashMap<>(chunk.getMetadata());
+                // 用 source_file 分组计数
+                long idx = fingerprintedChunks.stream()
+                        .filter(d -> sourceFile.equals(d.getMetadata().get("source_file")))
+                        .count();
+                newMetadata.put("chunk_index", idx);
+
                 Document fingerprinted = Document.builder()
                         .id(deterministicId)
                         .text(chunk.getText())
-                        .metadata(chunk.getMetadata())
+                        .metadata(newMetadata)
                         .build();
                 fingerprintedChunks.add(fingerprinted);
             }
