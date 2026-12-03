@@ -1,7 +1,20 @@
 spring:
+  autoconfigure:
+    #排除vectorStore自动配置
+    exclude: org.springframework.ai.vectorstore.pgvector.autoconfigure.PgVectorStoreAutoConfiguration
   application:
     name: ai
+  datasource:
+    url: jdbc:postgresql://localhost:5432/guilinai
+    username: postgres
+    password: postgres
   ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true      # 启动时自动创建 vector_store 表及扩展
+        dimensions: 1024             # 关键：百炼 text-embedding-v3 默认维度为 1024
+        index-type: HNSW             # 近似最近邻索引，适合生产检索
+        distance-type: COSINE_DISTANCE
     openai:
       api-key: 你的DeepSeek Key
       base-url: https://api.deepseek.com
