@@ -27,3 +27,7 @@ spring:
         base-url: https://dashscope.aliyuncs.com/compatible-mode
         options:
           model: text-embedding-v3
+# 启动测评配置，默认不跑，想评测时改成true再启动
+eval:
+  retrieval:
+    enabled: true

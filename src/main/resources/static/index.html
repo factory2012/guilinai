@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuilinAI Agent 工作台</title>
+
+  <!-- 页面样式：纯 CSS，无外部依赖，保证项目离线也能运行 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 左侧：会话列表 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div>
+        <h1>GuilinAI</h1>
+        <p>企业知识助手</p>
+      </div>
+      <button id="newSessionButton" class="primary small" type="button">+ 新会话</button>
+    </div>
+
+    <div class="section-title">历史会话</div>
+
+    <!-- 会话列表由 app.js 动态渲染 -->
+    <div id="sessionList" class="session-list"></div>
+  </aside>
+
+  <!-- 中间：顶部知识库 + 问答区 + 底部输入框 -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <label for="knowledgeBaseSelect">知识库</label>
+        <!-- 当前项目只有一个 docs 目录，所以这里先放一个默认选项 -->
+        <select id="knowledgeBaseSelect">
+          <option value="default">默认知识库</option>
+        </select>
+      </div>
+
+      <div id="statusText" class="status">就绪</div>
+    </header>
+
+    <!-- 问答消息区 -->
+    <section id="messageList" class="message-list" aria-live="polite"></section>
+
+    <!-- 底部输入区 -->
+    <footer class="composer">
+      <textarea
+        id="questionInput"
+        rows="3"
+        placeholder="请输入问题，例如：员工手册里年假是怎么规定的？"
+      ></textarea>
+
+      <div class="composer-actions">
+        <span class="hint">Enter 发送，Shift + Enter 换行</span>
+        <button id="sendButton" class="primary" type="button">发送</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 右侧：sources 引用 + 工具调用过程 -->
+  <aside class="inspector">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>引用来源</h2>
+        <span id="sourceCount" class="badge">0</span>
+      </div>
+      <div id="sourceList" class="panel-body"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>工具调用</h2>
+        <span id="toolCount" class="badge">0</span>
+      </div>
+      <div id="toolList" class="panel-body"></div>
+    </section>
+  </aside>
+
+</div>
+
+<!-- 页面逻辑：调用现有 /ai/rag 接口，并管理本地会话 -->
+<script src="app.js"></script>
+</body>
+</html>

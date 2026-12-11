@@ -1,0 +1,22 @@
+[
+  {"id":"q01","question":"员工手册适用于哪几家公司？","gold_chunk_ids":["8e9c494c-65dd-39fb-a11e-cc9ebe45a5b1","6405243c-e93b-3a43-99e0-868cba98dd71"],"answer_keywords":["上海天正信息科技有限公司","上海天正软件有限公司"],"answerable":true,"question_type":"多段拼合"},
+  {"id":"q02","question":"公司是什么时候创建的？","gold_chunk_ids":["95cda041-e44f-3b58-8f4b-b73b010d3f65"],"answer_keywords":["1995年"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q03","question":"公司的企业愿景是什么？","gold_chunk_ids":["5c9379ac-2c8a-38bc-ac52-235c36378816","90726335-b562-31bb-b12a-e1e212e6e89c"],"answer_keywords":["以IT技术推动社会发展","有价值的一流IT公司"],"answerable":true,"question_type":"多段拼合"},
+  {"id":"q04","question":"女士上班着装有什么要求？可以穿短裤吗？","gold_chunk_ids":["efacd816-6391-32f3-9060-09ba9a05ddb0","7d306105-ac2f-34dc-aa48-adbbb63104a6"],"answer_keywords":["不能穿着短裤","裙子长度至少长于膝盖以上5公分","吊带衫"],"answerable":true,"question_type":"多段拼合"},
+  {"id":"q05","question":"陪产假有多少天？是自然日还是工作日？","gold_chunk_ids":["a979ef30-cf71-33fa-8de5-9af8766e5352"],"answer_keywords":["10天","自然天数"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q06","question":"陪产假必须在什么时间休完？需要提交什么证明？","gold_chunk_ids":["a979ef30-cf71-33fa-8de5-9af8766e5352"],"answer_keywords":["女方产假期间一次性休完","结婚证","出生证"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q07","question":"每月几号发工资？如果遇到周末会提前还是顺延？","gold_chunk_ids":["ef075d37-ad58-3b68-a8d7-222f4bb847ee"],"answer_keywords":["每月10日","顺延支付"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q08","question":"午餐津贴每月多少钱？司龄津贴怎么算？","gold_chunk_ids":["87f698d7-38db-3986-aef2-a8f5e20093e8"],"answer_keywords":["200元","每年100元递增"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q09","question":"公司对员工之间的薪资讨论是什么态度？","gold_chunk_ids":["ef075d37-ad58-3b68-a8d7-222f4bb847ee"],"answer_keywords":["薪资保密","不得相互讨论","严重违反公司规章制度"],"answerable":true,"question_type":"同义表达"},
+  {"id":"q10","question":"员工收受贿赂会怎么处理？","gold_chunk_ids":["efacd816-6391-32f3-9060-09ba9a05ddb0"],"answer_keywords":["解除劳动合同","无论给公司造成损失与否"],"answerable":true,"question_type":"同义表达"},
+  {"id":"q11","question":"员工可以把自己的工作电脑借给朋友用吗？","gold_chunk_ids":["7d306105-ac2f-34dc-aa48-adbbb63104a6"],"answer_keywords":["不得","不适当用途"],"answerable":true,"question_type":"同义表达"},
+  {"id":"q12","question":"员工在工作期间可以喝酒吗？什么情况例外？","gold_chunk_ids":["7d306105-ac2f-34dc-aa48-adbbb63104a6"],"answer_keywords":["不得饮酒","招待客户除外"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q13","question":"哺乳假每天几次？每次多长时间？","gold_chunk_ids":["a979ef30-cf71-33fa-8de5-9af8766e5352"],"answer_keywords":["2次/日","30分钟/次"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q14","question":"育儿假每年多少天？孩子多大之前可以享受？","gold_chunk_ids":["a979ef30-cf71-33fa-8de5-9af8766e5352"],"answer_keywords":["5天","年满3周岁之前"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q15","question":"请假最小按几小时算？","gold_chunk_ids":["a979ef30-cf71-33fa-8de5-9af8766e5352"],"answer_keywords":["4小时取整"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q16","question":"员工的考核奖金什么情况下不予发放？","gold_chunk_ids":["ef075d37-ad58-3b68-a8d7-222f4bb847ee"],"answer_keywords":["绩效考核不合格","离职"],"answerable":true,"question_type":"单段直接可答"},
+  {"id":"q17","question":"公司对员工着装违规会怎么处罚？","gold_chunk_ids":["767c4f07-397a-3a12-9a4e-a206940462ff","3b48bef1-d656-3720-b670-ca6869d08c7c"],"answer_keywords":["口头警告","书面警告","经济处罚"],"answerable":true,"question_type":"多段拼合"},
+  {"id":"q18","question":"食堂有哪些菜品可选？","gold_chunk_ids":[],"answer_keywords":[],"answerable":false,"question_type":"不可答（测拒答）"},
+  {"id":"q19","question":"公司提供免费午餐吗？食堂几点开饭？","gold_chunk_ids":[],"answer_keywords":[],"answerable":false,"question_type":"不可答（测拒答）"},
+  {"id":"q20","question":"工作满12年的员工，年假有多少天？","gold_chunk_ids":["7b7705f2-15da-369b-9c64-34378650c0b3"],"answer_keywords":["10天"],"answerable":true,"question_type":"单段直接可答"}
+]

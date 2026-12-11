@@ -67,7 +67,7 @@ public class RagConfig {
                                    EmbeddingModel embeddingModel,
                                    BatchingStrategy batchingStrategy) {
         return PgVectorStore.builder(jdbcTemplate, embeddingModel)
-                .dimensions(1536)
+                .dimensions(1024)
                 .batchingStrategy(batchingStrategy)
                 .build();
     }
