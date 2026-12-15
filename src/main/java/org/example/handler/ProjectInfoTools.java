@@ -1,5 +1,6 @@
 package org.example.handler;
 
+import io.micrometer.observation.annotation.Observed;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
@@ -12,15 +13,12 @@ import java.util.concurrent.*;
 @Component
 public class ProjectInfoTools {
 
-    /** 工具方法内部超时时间：3秒。超过这个时间，Agent 应该收到结构化错误而不是一直等。 */
     private static final long TOOL_TIMEOUT_SECONDS = 3;
+    /** 最大重试次数：失败后再试2次，总共最多执行3次 */
+    private static final int MAX_RETRIES = 2;
+    /** 重试基础间隔（毫秒），第n次重试等待 base * 2^(n-1)，即 200ms、400ms */
+    private static final long RETRY_BASE_INTERVAL_MS = 200;
 
-    /**
-     * 用于执行工具实际逻辑的线程池。
-     * 为什么需要它：CompletableFuture.supplyAsync 需要一个 Executor，
-     * 如果不传，默认用 ForkJoinPool.commonPool()，在 Spring Boot 应用里可能和其他异步任务争抢线程。
-     * 这里单独建一个小线程池，避免干扰。
-     */
     private final ExecutorService toolExecutor = Executors.newFixedThreadPool(4);
 
     private static final Map<String, String> PROJECT_STATUS = Map.of(
@@ -29,39 +27,54 @@ public class ProjectInfoTools {
             "周报提交", "本周周报已提交，下次截止时间：下周五 18:00"
     );
 
+    @Observed(name = "tool.getProjectStatus", contextualName = "tool-getProjectStatus")
     @Tool(description = "查询指定项目模块的当前状态、进度或阻塞信息。当用户询问项目进展、模块状态、周报情况时使用此工具。")
     public String getProjectStatus(
-            @ToolParam(description = "项目模块名称，例如：登录模块、支付模块、周报提交") String moduleName) {
+            @ToolParam(description = "项目模块名称，例如：登录模块、支付模块、周报提交、你吃饭了吗？") String moduleName) {
 
-        // 把实际查询逻辑放进 CompletableFuture，主线程只等 TOOL_TIMEOUT_SECONDS 秒
-        Future<String> future = toolExecutor.submit(() -> {
-            // 模拟一个可能慢的查询：实际项目里这里可能是查数据库、调外部接口
-            // 为了让你能演示超时，这里故意 sleep 一下？不，默认不 sleep，保持正常行为。
-            // 第12周演示超时时，我们会临时加一个"慢模块"来触发超时。
-            return doGetProjectStatus(moduleName);
-        });
+        Exception lastException = null;
+        for (int attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+            if (attempt > 0) {
+                // 指数退避：第1次重试等200ms，第2次等400ms
+                long waitMs = RETRY_BASE_INTERVAL_MS * (1L << (attempt - 1));
+                try {
+                    Thread.sleep(waitMs);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    return buildErrorResponse("TOOL_INTERRUPTED", "查询被中断，请稍后重试。");
+                }
+            }
 
-        try {
-            // future.get(超时时间, 单位) 是核心：最多等3秒，超时抛 TimeoutException
-            return future.get(TOOL_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-        } catch (TimeoutException e) {
-            // 超时：取消任务，返回结构化错误，不抛异常
-            // 为什么返回字符串而不是抛异常：Agent 拿到异常可能会"幻觉"或直接崩溃，
-            // 拿到一段明确的文字，它能理解"这个工具暂时不可用"，然后给用户一个合理的降级回答。
-            future.cancel(true);
-            return buildErrorResponse("TOOL_TIMEOUT", "查询模块「" + moduleName + "」超时，请稍后重试。");
-        } catch (Exception e) {
-            // 其他异常（比如 InterruptedException、ExecutionException）同样兜底
-            return buildErrorResponse("TOOL_ERROR", "查询模块「" + moduleName + "」时发生错误：" + e.getMessage());
+            Future<String> future = toolExecutor.submit(() -> doGetProjectStatus(moduleName));
+            try {
+                return future.get(TOOL_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            } catch (TimeoutException e) {
+                future.cancel(true);
+                lastException = e;
+                // 超时视为可重试：继续下一轮
+            } catch (Exception e) {
+                lastException = e;
+                // 非超时异常：判断是否可重试。这里简单处理：除参数类错误外都可重试。
+                // 实际企业里会按异常类型分类，比如连接超时可重试、参数非法不可重试。
+                if (e.getCause() instanceof IllegalArgumentException) {
+                    return buildErrorResponse("TOOL_INVALID_PARAM", "参数不合法：" + e.getCause().getMessage());
+                }
+            }
         }
+
+        // 重试耗尽，走降级：返回友好提示，不抛异常
+        String reason = lastException instanceof TimeoutException ? "多次查询超时" : "多次查询失败";
+        return buildErrorResponse("TOOL_RETRY_EXHAUSTED",
+                reason + "，模块「" + moduleName + "」的状态暂时无法获取，请稍后再试或联系管理员。");
     }
 
-    /**
-     * 实际查询逻辑。抽出来是为了让 getProjectStatus 的超时包装层更干净。
-     */
-    private String doGetProjectStatus(String moduleName) {
+    private String doGetProjectStatus(String moduleName) throws Exception {
+//        Thread.sleep(4000);
+//        if(true){
+//            throw new RuntimeException("runtimeException");
+//        }
         if (moduleName == null || moduleName.isBlank()) {
-            return "请提供要查询的模块名称，可选值：" + String.join("、", PROJECT_STATUS.keySet());
+            throw new IllegalArgumentException("模块名称不能为空");
         }
         String status = PROJECT_STATUS.get(moduleName.trim());
         if (status == null) {

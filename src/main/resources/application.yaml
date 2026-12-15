@@ -30,4 +30,15 @@ spring:
 # 启动测评配置，默认不跑，想评测时改成true再启动
 eval:
   retrieval:
-    enabled: true
+    enabled: false
+# Jaeger配置，
+management:
+  observations:
+    annotations:
+      enabled: true
+  tracing:
+    sampling:
+      probability: 1.0   # 本地学习环境全采样；生产环境建议 0.1 或更低
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces   # Jaeger all-in-one 的 OTLP HTTP 端口
